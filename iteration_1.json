@@ -1,0 +1,30 @@
+{
+  "summary": "Comprehensive backend + frontend testing of StudyGenie. All 13 backend tests pass (health, auth signup/login/me/onboard, chapter CRUD via text + PDF upload, PDF download with %PDF header, voice endpoint returns friendly 500 for flagged ElevenLabs key). Frontend end-to-end flow verified: Landing headline -> /signup -> /onboarding (2-step Grade+Subjects) -> /dashboard -> /upload -> /results/:id. Results page renders 3 tabs (Notes/Voice/Test) with bulleted markdown, Start Exam Mode, Download PDF and WhatsApp share CTAs. Protected-route redirect verified by clearing sg_token.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results page tabs", "issues": ["Tabs rendered as <button> instead of role=tab/tablist. Functional and visually styled, but minor a11y/testability gap. Consider Radix Tabs or role='tab' for screen readers + easier automation."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_studygenie.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "ElevenLabs free-tier key is flagged ('detected_unusual_activity') — external account limitation, friendly error path validated. User needs to upgrade plan or swap key; no code fix required.",
+    "Optional: convert Results tabs to role='tab' for better a11y and test selectors (non-blocking)."
+  ],
+  "critical_code_review_comments": [
+    "server.py correctly excludes MongoDB _id in all projections.",
+    "Voice endpoint wraps TTS call in try/except and returns HTTP 500 with 'Voice generation failed: <msg>' — detail contains upstream message so ElevenLabs keyword leaks through, satisfying friendly-error requirement.",
+    "Chapter create path does length check (min 20) via Pydantic and extracts PDF text with PyPDF2 — good.",
+    "AuthContext stores JWT in localStorage (sg_token) — acceptable for MVP; for production consider httpOnly cookie."
+  ],
+  "updated_files": ["/app/backend/tests/test_studygenie.py"],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "95% (core flows verified, only tab-role selector nit)"},
+  "test_credentials": "Dynamic: test+<timestamp>@studygenie.com / test1234 / +919876543210 (signup new each run per /app/memory/test_credentials.md)",
+  "seed_data_creation": "None — each run creates a fresh user and chapter; cleanup via DELETE /api/chapters/{id} exercised.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest suite at /app/backend/tests/test_studygenie.py covers full lifecycle and voice friendly error. Frontend tabs on /results are plain buttons (not role=tab); use get_by_role('button', name='Test'|'Voice'). Onboarding is 2-step: click Class N -> Continue -> click subject data-testid='subject-<slug>' -> Finish. Chapter text generation via Claude takes ~20-60s, keep timeout >=120s.",
+  "rca of the issue": "No open bugs. ElevenLabs TTS failure is an external account flag ('detected_unusual_activity') — reproduction: POST /api/chapters/{id}/voice {lang:'en'}; endpoint returns HTTP 500 detail 'Voice generation failed: ElevenLabs ...'. Mitigation: user upgrades ElevenLabs plan or supplies a non-flagged API key in backend/.env (ELEVENLABS_API_KEY)."
+}

@@ -1,0 +1,128 @@
+{
+  "project_name": "StudyGenie",
+  "theme": "Light",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Adapted for Education)",
+  "design_philosophy": "Mobile-first, thumb-driven minimalism. Reduce cognitive load with stark white backgrounds, generous whitespace, and a single high-contrast primary color (Cobalt Blue) to drive focus. No unnecessary decorative elements. Content is king.",
+  "colors": {
+    "background": {
+      "default": "#FFFFFF",
+      "muted": "#F4F4F5",
+      "tailwind": "bg-white",
+      "muted_tailwind": "bg-zinc-100"
+    },
+    "surface": {
+      "card": "#FFFFFF",
+      "glass": "bg-white/80 backdrop-blur-xl",
+      "border": "#E4E4E7",
+      "border_tailwind": "border-zinc-200"
+    },
+    "primary": {
+      "default": "#0055FF",
+      "hover": "#0044CC",
+      "tailwind": "bg-blue-600",
+      "hover_tailwind": "hover:bg-blue-700",
+      "text": "text-white"
+    },
+    "text": {
+      "primary": "#09090B",
+      "secondary": "#71717A",
+      "primary_tailwind": "text-zinc-950",
+      "secondary_tailwind": "text-zinc-500",
+      "accent": "text-blue-600"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Outfit', sans-serif",
+      "body": "'Work Sans', sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed text-zinc-600",
+      "label": "text-xs font-bold uppercase tracking-[0.2em] text-zinc-500"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-16 sm:py-24",
+    "card_padding": "p-6 sm:p-8",
+    "gap": "gap-6 sm:gap-8",
+    "grid": {
+      "dashboard": "grid-cols-1 md:grid-cols-3 gap-6"
+    }
+  },
+  "surfaces": {
+    "cards": "bg-white border border-zinc-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200",
+    "header_nav": "sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-zinc-200/50",
+    "inputs": "bg-zinc-50 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+  },
+  "components": {
+    "buttons": {
+      "primary": "inline-flex items-center justify-center rounded-full bg-blue-600 px-8 py-4 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors active:scale-95 w-full sm:w-auto",
+      "secondary": "inline-flex items-center justify-center rounded-full bg-zinc-100 px-8 py-4 text-sm font-semibold text-zinc-900 hover:bg-zinc-200 transition-colors w-full sm:w-auto",
+      "outline": "inline-flex items-center justify-center rounded-full border-2 border-zinc-200 px-8 py-4 text-sm font-semibold text-zinc-900 hover:border-zinc-300 transition-colors w-full sm:w-auto"
+    },
+    "tabs": "bg-zinc-100 p-1 rounded-xl w-full",
+    "tab_trigger": "data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm rounded-lg px-4 py-2 text-sm font-medium transition-all"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke-2, clean, minimal",
+    "installation": "npm install lucide-react"
+  },
+  "animations": {
+    "hover": "transition-all duration-200 ease-in-out",
+    "page_load": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+    "list_stagger": "animate-in slide-in-from-bottom-2 fade-in fill-mode-both"
+  },
+  "media_assets": {
+    "hero_image": {
+      "url": "https://images.unsplash.com/photo-1604882737278-6aeefeb2c827?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwc3R1ZHlpbmclMjBjbGVhbiUyMG1pbmltYWxpc3QlMjBkZXNrfGVufDB8fHx8MTc3NzczOTc5NXww&ixlib=rb-4.1.0&q=85",
+      "description": "Student studying at a clean minimalist desk. Use in Landing Page Hero Section. Add bg-black/10 overlay if text contrast is needed.",
+      "placement": "Landing page hero section right column (desktop) or top/bottom (mobile)"
+    },
+    "auth_background": {
+      "url": "https://images.unsplash.com/photo-1760442903458-664c65a88b8a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwYmx1ZSUyMGFic3RyYWN0JTIwc29mdCUyMGdyYWRpZW50fGVufDB8fHx8MTc3NzczOTc5NXww&ixlib=rb-4.1.0&q=85",
+      "description": "Soft abstract blue gradient. Use as a split-screen background on desktop for Auth/Login pages.",
+      "placement": "Left or Right 50% split on Login/Signup desktop view."
+    }
+  },
+  "pages": {
+    "landing": {
+      "layout": "Nav bar -> Hero Section (Split 50/50 on desktop, stacked on mobile) -> Features (Bento Grid) -> Footer",
+      "hero_headline": "Turn any chapter into notes, explanation & test instantly.",
+      "hero_cta": "Start Studying (Primary Button)"
+    },
+    "auth": {
+      "layout": "Split screen desktop (Image / Form). Centered card mobile.",
+      "fields": "Email/Mobile (Toggle tabs), Minimal inputs, Social auth (optional placeholders)."
+    },
+    "onboarding": {
+      "layout": "Centered narrow container (max-w-md). Progress bar at top.",
+      "flow": "Step 1: Name -> Step 2: Class/Grade -> Step 3: Subjects. Large clickable option cards for subjects."
+    },
+    "dashboard": {
+      "layout": "Bento Grid Mode B ('Control Room')",
+      "top_bar": "Greeting, Profile Avatar, Daily Streak widget (placeholder)",
+      "main_action": "Massive 'Upload Chapter' Card (col-span-1 md:col-span-2). Dashed border, drag & drop zone, Blue CTA.",
+      "history": "Vertical list card (col-span-1). Recent uploads with tiny icons (PDF/Text)."
+    },
+    "results": {
+      "layout": "Top back button + Action bar (Download PDF CTA with 'Generated by StudyGenie' watermark note, WhatsApp CTA placeholder). Followed by full-width Tabs.",
+      "tabs": [
+        "Notes: Bullet points, examples. Readable max-w-3xl.",
+        "Voice: Clean audio player. Play/Pause (Lucide icons), Scrubber, English/Hindi toggle switch.",
+        "Test: MCQ list with radio buttons. Submit button -> Shows score and explanations."
+      ]
+    },
+    "exam_mode": {
+      "layout": "Distraction-free. No nav bar.",
+      "features": "Top sticky timer (red if < 1 min). One question per screen or vertical scroll. Finish button -> Score summary modal with 'Weak Areas'."
+    }
+  },
+  "testing": "All interactive elements MUST include `data-testid` in kebab-case format (e.g., `data-testid='upload-chapter-btn'`).",
+  "instructions_to_main_agent": "Strictly follow the color palette. Do not use generic Tailwind blue/slate blindly. Stick to Zinc for neutrals and blue-600 for primary. Use Outfit for all headings and Work Sans for body. Keep borders thin (1px) and shadows minimal (shadow-sm). Prioritize mobile-first padding (p-4 to p-6) scaling up to p-12 on desktop. Build forms and UI primitives using Shadcn (customized to remove generic Vercel look). When building the Upload feature, include a clear loading animation state."
+}
